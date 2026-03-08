@@ -1,5 +1,5 @@
 """
-Test the fine-tuned word counting model.
+Test the fine-tuned sentiment analysis model.
 This script loads the base model + trained adapter and runs interactive testing.
 """
 
@@ -27,7 +27,7 @@ print("Loading fine-tuned adapter...")
 # Load the adapter weights we saved during training
 # This applies our fine-tuned weights on top of the base model
 from peft import PeftModel
-model = PeftModel.from_pretrained(model, "word_counter_adapter")
+model = PeftModel.from_pretrained(model, "sentiment_adapter")
 
 # ============================================================
 # STEP 3: Set model to inference mode
@@ -44,20 +44,23 @@ print("Model ready!\n")
 
 # Test sentences to evaluate the model
 test_sentences = [
-"This burger tastes amazing!",
-"The delivery arrived two hours late.",
-"The meeting is scheduled for tomorrow morning.",
-"I'm really happy with this purchase.",
-"The movie was okay, nothing special."
+    {"text": "This burger tastes amazing!", "expected": "positive"},
+    {"text": "The delivery arrived two hours late.", "expected": "negative"},
+    {"text": "The meeting is scheduled for tomorrow morning.", "expected": "neutral"},
+    {"text": "I'm really happy with this purchase.", "expected": "positive"},
+    {"text": "The movie was okay, nothing special.", "expected": "neutral"},
 ]
 
 print("=" * 50)
 print("TESTING FINE-TUNED MODEL")
 print("=" * 50)
 
-for sentence in test_sentences:
+for item in test_sentences:
+    sentence = item["text"]
+    expected = item["expected"]
+    
     # Format prompt the same way we did during training
-    prompt = f"<|user|>\nCount words: {sentence}\n<|assistant|>\n"
+    prompt = f"<|user|>\nSentiment: {sentence}\n<|assistant|>\n"
     
     # Tokenize: convert text to numbers the model understands
     inputs = tokenizer(prompt, return_tensors="pt").to("cuda")
@@ -65,22 +68,23 @@ for sentence in test_sentences:
     # Generate: model predicts the next tokens
     outputs = model.generate(
         **inputs,
-        max_new_tokens=10,      # We only need a short response (a number)
-        temperature=0.1,        # Low temperature = more deterministic output
+        max_new_tokens=10,
+        temperature=0.1,
         do_sample=True,
     )
     
     # Decode: convert numbers back to text
     response = tokenizer.decode(outputs[0], skip_special_tokens=True)
     
-    # Extract just the assistant's answer
+    # Extract just the assistant's answer (first word only)
     answer = response.split("<|assistant|>")[-1].strip()
+    answer = answer.split()[0].lower() if answer else "unknown"
     
-    # Calculate actual word count for comparison
-    actual_count = len(sentence.split())
+    # Check if prediction is correct
+    is_correct = "✓" if answer == expected else "✗"
     
     print(f"Input: \"{sentence}\"")
-    print(f"Model says: {answer}")
+    print(f"Model: {answer} | Expected: {expected} {is_correct}")
     print("-" * 50)
 
 # ============================================================
@@ -89,7 +93,7 @@ for sentence in test_sentences:
 
 print("\n" + "=" * 50)
 print("INTERACTIVE MODE")
-print("Type a sentence to count words. Type 'quit' to exit.")
+print("Type a sentence to analyze sentiment. Type 'quit' to exit.")
 print("=" * 50 + "\n")
 
 while True:
@@ -101,7 +105,7 @@ while True:
         break
     
     # Format and tokenize
-    prompt = f"<|user|>\nCount words: {user_input}\n<|assistant|>\n"
+    prompt = f"<|user|>\nSentiment: {user_input}\n<|assistant|>\n"
     inputs = tokenizer(prompt, return_tensors="pt").to("cuda")
     
     # Generate response
@@ -115,7 +119,6 @@ while True:
     # Decode and extract answer
     response = tokenizer.decode(outputs[0], skip_special_tokens=True)
     answer = response.split("<|assistant|>")[-1].strip()
+    answer = answer.split()[0].lower() if answer else "unknown"
     
-    # Show result
-    actual = len(user_input.split())
-    print(f"Model: {answer}")
+    print(f"Sentiment: {answer}\n")

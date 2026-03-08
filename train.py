@@ -1,5 +1,5 @@
 """
-Fine-tuning TinyLlama to count words in a sentence.
+Fine-tuning TinyLlama for sentiment analysis.
 This script loads the model, adds LoRA adapters, trains on examples, and saves the result.
 """
 
