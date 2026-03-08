@@ -1,0 +1,353 @@
+{
+  "total_examples": 50,
+  "accuracy": 1.0,
+  "macro_f1": 1.0,
+  "per_class": {
+    "positive": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 17
+    },
+    "negative": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 17
+    },
+    "neutral": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 16
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "positive",
+      "negative",
+      "neutral"
+    ],
+    "matrix": [
+      [
+        17,
+        0,
+        0
+      ],
+      [
+        0,
+        17,
+        0
+      ],
+      [
+        0,
+        0,
+        16
+      ]
+    ],
+    "description": "Rows = actual, Columns = predicted"
+  },
+  "all_predictions": [
+    {
+      "query": "This is the best coffee I've ever had!",
+      "expected": "positive",
+      "model_response": "positive",
+      "correct": true
+    },
+    {
+      "query": "I'm so excited about my new job!",
+      "expected": "positive",
+      "model_response": "positive",
+      "correct": true
+    },
+    {
+      "query": "The customer support was incredibly helpful.",
+      "expected": "positive",
+      "model_response": "positive",
+      "correct": true
+    },
+    {
+      "query": "What a beautiful sunset today.",
+      "expected": "positive",
+      "model_response": "positive",
+      "correct": true
+    },
+    {
+      "query": "I absolutely love this new phone.",
+      "expected": "positive",
+      "model_response": "positive",
+      "correct": true
+    },
+    {
+      "query": "The team did an outstanding job.",
+      "expected": "positive",
+      "model_response": "positive",
+      "correct": true
+    },
+    {
+      "query": "This restaurant exceeded my expectations.",
+      "expected": "positive",
+      "model_response": "positive",
+      "correct": true
+    },
+    {
+      "query": "Feeling grateful for my amazing friends.",
+      "expected": "positive",
+      "model_response": "positive",
+      "correct": true
+    },
+    {
+      "query": "The concert was absolutely incredible!",
+      "expected": "positive",
+      "model_response": "positive",
+      "correct": true
+    },
+    {
+      "query": "Best decision I ever made.",
+      "expected": "positive",
+      "model_response": "positive",
+      "correct": true
+    },
+    {
+      "query": "My vacation was perfect in every way.",
+      "expected": "positive",
+      "model_response": "positive",
+      "correct": true
+    },
+    {
+      "query": "This book changed my life.",
+      "expected": "positive",
+      "model_response": "positive",
+      "correct": true
+    },
+    {
+      "query": "The food here is delicious!",
+      "expected": "positive",
+      "model_response": "positive",
+      "correct": true
+    },
+    {
+      "query": "I passed my exam with flying colors!",
+      "expected": "positive",
+      "model_response": "positive",
+      "correct": true
+    },
+    {
+      "query": "Such a wonderful experience overall.",
+      "expected": "positive",
+      "model_response": "positive",
+      "correct": true
+    },
+    {
+      "query": "The hotel room was spotless and comfortable.",
+      "expected": "positive",
+      "model_response": "positive",
+      "correct": true
+    },
+    {
+      "query": "I'm really impressed with the quality.",
+      "expected": "positive",
+      "model_response": "positive",
+      "correct": true
+    },
+    {
+      "query": "This product broke after one day.",
+      "expected": "negative",
+      "model_response": "negative",
+      "correct": true
+    },
+    {
+      "query": "Worst experience of my life.",
+      "expected": "negative",
+      "model_response": "negative",
+      "correct": true
+    },
+    {
+      "query": "I'm really disappointed with the service.",
+      "expected": "negative",
+      "model_response": "negative",
+      "correct": true
+    },
+    {
+      "query": "The food was cold and tasteless.",
+      "expected": "negative",
+      "model_response": "negative",
+      "correct": true
+    },
+    {
+      "query": "Complete waste of money.",
+      "expected": "negative",
+      "model_response": "negative",
+      "correct": true
+    },
+    {
+      "query": "I regret buying this.",
+      "expected": "negative",
+      "model_response": "negative",
+      "correct": true
+    },
+    {
+      "query": "The movie was boring and too long.",
+      "expected": "negative",
+      "model_response": "negative",
+      "correct": true
+    },
+    {
+      "query": "Terrible customer service, never coming back.",
+      "expected": "negative",
+      "model_response": "negative",
+      "correct": true
+    },
+    {
+      "query": "This app crashes constantly.",
+      "expected": "negative",
+      "model_response": "negative",
+      "correct": true
+    },
+    {
+      "query": "I feel so frustrated with this company.",
+      "expected": "negative",
+      "model_response": "negative",
+      "correct": true
+    },
+    {
+      "query": "The quality is much worse than expected.",
+      "expected": "negative",
+      "model_response": "negative",
+      "correct": true
+    },
+    {
+      "query": "I waited two hours and nobody helped me.",
+      "expected": "negative",
+      "model_response": "negative",
+      "correct": true
+    },
+    {
+      "query": "This is completely unacceptable.",
+      "expected": "negative",
+      "model_response": "negative",
+      "correct": true
+    },
+    {
+      "query": "The flight was delayed and they lost my luggage.",
+      "expected": "negative",
+      "model_response": "negative",
+      "correct": true
+    },
+    {
+      "query": "I'm never ordering from here again.",
+      "expected": "negative",
+      "model_response": "negative",
+      "correct": true
+    },
+    {
+      "query": "Such a frustrating experience.",
+      "expected": "negative",
+      "model_response": "negative",
+      "correct": true
+    },
+    {
+      "query": "The instructions were confusing and wrong.",
+      "expected": "negative",
+      "model_response": "negative",
+      "correct": true
+    },
+    {
+      "query": "The meeting is at 3pm.",
+      "expected": "neutral",
+      "model_response": "neutral",
+      "correct": true
+    },
+    {
+      "query": "I bought a new laptop yesterday.",
+      "expected": "neutral",
+      "model_response": "neutral",
+      "correct": true
+    },
+    {
+      "query": "The package weighs about 5 pounds.",
+      "expected": "neutral",
+      "model_response": "neutral",
+      "correct": true
+    },
+    {
+      "query": "She works at a bank downtown.",
+      "expected": "neutral",
+      "model_response": "neutral",
+      "correct": true
+    },
+    {
+      "query": "The store opens at 9am.",
+      "expected": "neutral",
+      "model_response": "neutral",
+      "correct": true
+    },
+    {
+      "query": "I'm reading a book about history.",
+      "expected": "neutral",
+      "model_response": "neutral",
+      "correct": true
+    },
+    {
+      "query": "The car is parked outside.",
+      "expected": "neutral",
+      "model_response": "neutral",
+      "correct": true
+    },
+    {
+      "query": "We moved to this city last year.",
+      "expected": "neutral",
+      "model_response": "neutral",
+      "correct": true
+    },
+    {
+      "query": "The report contains 50 pages.",
+      "expected": "neutral",
+      "model_response": "neutral",
+      "correct": true
+    },
+    {
+      "query": "My flight leaves tomorrow morning.",
+      "expected": "neutral",
+      "model_response": "neutral",
+      "correct": true
+    },
+    {
+      "query": "The office is on the third floor.",
+      "expected": "neutral",
+      "model_response": "neutral",
+      "correct": true
+    },
+    {
+      "query": "I usually wake up at 7am.",
+      "expected": "neutral",
+      "model_response": "neutral",
+      "correct": true
+    },
+    {
+      "query": "The conference is scheduled for next month.",
+      "expected": "neutral",
+      "model_response": "neutral",
+      "correct": true
+    },
+    {
+      "query": "She has two dogs and a cat.",
+      "expected": "neutral",
+      "model_response": "neutral",
+      "correct": true
+    },
+    {
+      "query": "The document was sent via email.",
+      "expected": "neutral",
+      "model_response": "neutral",
+      "correct": true
+    },
+    {
+      "query": "I attended three meetings today.",
+      "expected": "neutral",
+      "model_response": "neutral",
+      "correct": true
+    }
+  ],
+  "incorrect_predictions": []
+}

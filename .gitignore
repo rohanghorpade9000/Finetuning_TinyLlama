@@ -1,0 +1,14 @@
+# Virtual environment
+venv/
+
+# Python cache
+__pycache__/
+
+# Trained model weights (too large for GitHub ~50-200MB)
+sentiment_adapter/
+
+# Training checkpoints
+outputs/
+
+# Unsloth compiled cache
+unsloth_compiled_cache/
